@@ -1,0 +1,20 @@
+"use client";
+
+import { useEffect } from "react";
+
+/** Tüm .spotlight kartları için tek dinleyici: imleç konumunu CSS değişkenine yazar. */
+export function SpotlightTracker() {
+  useEffect(() => {
+    if (window.matchMedia("(hover: none)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(".spotlight");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, []);
+  return null;
+}
