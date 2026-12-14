@@ -5,6 +5,8 @@ import { ArrowUpRight, Building2, Lightbulb, MapPin } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
 import { CtaBand } from "@/components/shared/cta-band";
 import { FaqList } from "@/components/shared/faq-list";
+import { JsonLd } from "@/components/shared/json-ld";
+import { SITE_URL } from "@/lib/site";
 import { ServiceCard } from "@/components/shared/service-card";
 import { StatBars } from "@/components/shared/stat-bars";
 import { ButtonLink } from "@/components/ui/button";
@@ -49,6 +51,29 @@ export default async function NeighbourhoodPage({ params }: PageProps<"/hizmet-b
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: `${m.name} (${d.name}) Alçıpan, Asma Tavan ve Tadilat`,
+          serviceType: "Alçıpan, asma tavan ve tadilat",
+          url: `${SITE_URL}${path}`,
+          provider: { "@id": `${SITE_URL}/#organization` },
+          areaServed: {
+            "@type": "Place",
+            name: `${mahalleLabel(m.name)}, ${d.name}, İstanbul`,
+            containedInPlace: { "@type": "AdministrativeArea", name: `${d.name}, İstanbul` },
+          },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${m.name} hizmetleri`,
+            itemListElement: rec.map((r) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: r.title, url: `${SITE_URL}/hizmetler/${r.slug}` },
+            })),
+          },
+        }}
+      />
       <PageHero
         crumbs={[{ name: "Hizmet Bölgeleri", path: "/hizmet-bolgeleri" }, { name: d.name, path: `/hizmet-bolgeleri/${d.slug}` }, { name: m.name, path }]}
         eyebrow={`${d.name} · İstanbul Anadolu Yakası`}

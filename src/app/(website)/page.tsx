@@ -17,7 +17,7 @@ import { generalFaq } from "@/content/faq";
 import { services } from "@/content/services";
 import { whatsappHref } from "@/lib/contact";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { faqJsonLd, serviceListJsonLd } from "@/lib/seo/jsonld";
+import { serviceListJsonLd } from "@/lib/seo/jsonld";
 import { getSiteSettings } from "@/server/settings";
 
 export const revalidate = 300;
@@ -35,7 +35,6 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={serviceListJsonLd(services.map((s) => ({ name: s.title, path: `/hizmetler/${s.slug}` })))} />
-      <JsonLd data={faqJsonLd(generalFaq.slice(0, 5))} />
       <Hero whatsapp={whatsappHref(settings)} />
       <div className="mt-12"><Marquee /></div>
       <ServicesBento />
