@@ -21,7 +21,7 @@ Kontroller: `npm run typecheck` · `npm run lint` · `npm test` · `npm run buil
 | `DATABASE_URL` | Neon pooler bağlantısı (çalışma zamanı) |
 | `DIRECT_URL` | Neon doğrudan host (migration) |
 | `SESSION_SECRET` | Oturum/IP özetleri için rastgele uzun değer |
-| `NEXT_PUBLIC_SITE_URL` | Canonical/OG kökü, ör. `https://ufuktadilat.com` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical/OG kökü, ör. `https://www.ufukdecoration.com` |
 | `UPLOAD_DIR` | Yüklenen görseller, varsayılan `./storage/uploads` (yedeklenmeli) |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | Boşsa asistan kural motoruyla çalışır |
 | `SITE_PHONE`, `WHATSAPP_NUMBER` | Panelden girilene kadar geçici yedek |

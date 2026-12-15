@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ufuktadilat.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ufukdecoration.com").replace(/\/$/, "");
 
 /**
  * Yayın öncesi bayraklar. Canlıya alınana kadar:

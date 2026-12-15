@@ -31,7 +31,7 @@ export type PostEditorValue = {
   publishedAt: string; // datetime-local, İstanbul saati
 };
 
-const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ufuktadilat.com").replace(/^https?:\/\//, "").replace(/\/$/, "");
+const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ufukdecoration.com").replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 export function PostEditor({
   value,

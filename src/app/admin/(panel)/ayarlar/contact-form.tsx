@@ -20,7 +20,7 @@ type FieldDef = {
 const FIELDS: FieldDef[] = [
   { name: "phone", label: "Telefon", hint: "Header, footer ve İletişim sayfasında arama bağlantısı olarak görünür.", icon: Phone, placeholder: "0216 123 45 67", inputMode: "tel" },
   { name: "whatsapp", label: "WhatsApp numarası", hint: "Tüm WhatsApp butonları ve asistanın WhatsApp yönlendirmesi bu numaraya gider.", icon: MessageCircle, placeholder: "0532 123 45 67", inputMode: "tel" },
-  { name: "email", label: "E-posta", hint: "Footer ve İletişim sayfasında görünür.", icon: Mail, placeholder: "info@ufuktadilat.com", type: "email", inputMode: "email" },
+  { name: "email", label: "E-posta", hint: "Footer ve İletişim sayfasında görünür.", icon: Mail, placeholder: "info@ufukdecoration.com", type: "email", inputMode: "email" },
   { name: "address", label: "Adres", hint: "Footer ve İletişim sayfasında görünür; İletişim sayfasında haritada açılır. Satır atlayabilirsiniz.", icon: MapPin, placeholder: "Mahalle, cadde/sokak, no\nİlçe / İstanbul", multiline: true },
   { name: "workingHours", label: "Çalışma saatleri", hint: "İletişim sayfasında ve asistan yanıtlarında kullanılır.", icon: Clock, placeholder: "Pazartesi–Cumartesi 09:00–19:00" },
 ];
