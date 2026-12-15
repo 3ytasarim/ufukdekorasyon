@@ -91,7 +91,7 @@ export async function SiteFooter() {
           />
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-t border-white/10 pb-28 pt-6 text-sm text-white/50 lg:flex-row lg:items-center lg:justify-between lg:pb-6">
           <p>© {year} UFUK Tadilat ve Dekorasyon. Tüm hakları saklıdır.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legalNav.map((l) => (
@@ -104,8 +104,9 @@ export async function SiteFooter() {
           </ul>
           <p>
             Tasarım ve yazılım:{" "}
-            <a href="https://3ytasarim.com" target="_blank" rel="noopener" className="font-semibold text-white/75 hover:text-white">
-              3Y Tasarım &amp; Yazılım
+            <a href="https://www.3ytasarim.com" target="_blank" rel="noopener" className="studio-credit group inline-flex min-h-11 items-center gap-1.5 font-semibold">
+              <span className="studio-credit-text">3Y Tasarım &amp; Yazılım Hizmetleri</span>
+              <span aria-hidden="true" className="studio-credit-arrow">↗</span>
             </a>
           </p>
         </div>
