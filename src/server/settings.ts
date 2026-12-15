@@ -41,7 +41,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     console.error("[settings] DB okunamadı, varsayılan ayarlar kullanılıyor:", (e as Error).message);
     return fallback;
   }
-  // Panelde dolu alan → yayında. Boş alan → .env.local yedeği (SITE_PHONE / WHATSAPP_NUMBER), o da yoksa gizli.
+  // Panelde dolu alan → yayında. Boş alan → .env yedeği (SITE_PHONE / WHATSAPP_NUMBER), o da yoksa işletmenin sabit numarası.
   const pick = (field: ContactField): VerifiedValue<string> => {
     const value = stored[field];
     return value ? { value, verified: true } : fallback[field];

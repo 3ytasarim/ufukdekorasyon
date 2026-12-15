@@ -3,14 +3,14 @@ import type { NavItem, SiteSettings } from "@/types/content";
 /**
  * Site ayarları — gerçek değerler admin paneli > Site ayarları'ndan girilir.
  * `verified: false` olan alanlar arayüzde gösterilmez.
- * Geçici yedek: .env.local (SITE_PHONE, WHATSAPP_NUMBER=90XXXXXXXXXX).
+ * Yedek: .env (SITE_PHONE, WHATSAPP_NUMBER), o da yoksa işletmenin sabit numarası.
  */
 export const siteSettings: SiteSettings = {
   businessName: "UFUK Tadilat ve Dekorasyon",
   legalName: { value: null, verified: false },
   tagline: "Alçıpan, asma tavan ve anahtar teslim tadilat",
-  phone: { value: process.env.SITE_PHONE?.trim() || null, verified: Boolean(process.env.SITE_PHONE?.trim()) },
-  whatsapp: { value: process.env.WHATSAPP_NUMBER?.trim() || null, verified: Boolean(process.env.WHATSAPP_NUMBER?.trim()) },
+  phone: { value: process.env.SITE_PHONE?.trim() || "+90 552 343 33 66", verified: true },
+  whatsapp: { value: process.env.WHATSAPP_NUMBER?.trim() || "905523433366", verified: true },
   email: { value: null, verified: false },
   address: { value: null, verified: false },
   workingHours: { value: null, verified: false },
