@@ -25,7 +25,7 @@ export function organizationJsonLd(settings: SiteSettings) {
     alternateName: BRAND,
     url: SITE_URL,
     logo: absoluteUrl("/images/brand/ufuk-logo.png"),
-    image: absoluteUrl("/og-default.jpg"),
+    image: absoluteUrl("/og"),
     description: "İstanbul Anadolu Yakası'nda alçıpan bölme duvar, asma tavan, TV ünitesi, duvar çıtalama, gergi tavan, alçı-boya ve anahtar teslim tadilat hizmetleri.",
     areaServed: areaServed(),
     knowsAbout: ["Alçıpan", "Asma tavan", "Gergi tavan", "Taşyünü tavan", "Duvar çıtalama", "Alçı sıva", "Boya badana", "Tadilat", "Dekorasyon"],

@@ -21,6 +21,12 @@ export interface SeoImage {
 
 export const DEFAULT_OG_IMAGE: SeoImage = { src: "/og-default.jpg", alt: "UFUK Tadilat ve Dekorasyon — alçıpan, asma tavan ve tadilat", width: 1200, height: 630 };
 
+/** Sayfa yolundan OG görsel adresi: "/" → "/og", "/hizmetler/x" → "/og/hizmetler/x". */
+export function ogImagePath(pagePath: string) {
+  const clean = (pagePath.split(/[?#]/)[0] ?? "/").replace(/\/+$/, "");
+  return clean ? `/og${clean}` : "/og";
+}
+
 /** Aday başlıklardan ilkini seçer; marka eklenmiş hâli sınırı aşmıyorsa markayı ekler. */
 export function fitTitle(candidates: string[], max = TITLE_MAX): string {
   for (const c of candidates) {
@@ -61,11 +67,13 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
   const candidates = Array.isArray(input.title) ? input.title : [input.title];
   const title = input.absoluteTitle ? candidates[0] ?? BRAND : fitTitle(candidates);
   const image = input.image ?? DEFAULT_OG_IMAGE;
+  // Her sayfanın kendi OG görseli: /og/<sayfa yolu> (sayfanın fotoğrafı + başlık + logo + telefon, 1200×630 JPEG)
   const ogImage = {
-    url: absoluteUrl(image.src),
+    url: absoluteUrl(ogImagePath(input.path)),
     alt: image.alt,
-    ...(image.width ? { width: image.width } : {}),
-    ...(image.height ? { height: image.height } : {}),
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
   };
   const url = absoluteUrl(input.path);
   const canonical = input.canonical?.trim() || input.path;

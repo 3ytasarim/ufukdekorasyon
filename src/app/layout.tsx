@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: LOCALE,
     siteName: BRAND_LONG,
-    images: [{ url: absoluteUrl(DEFAULT_OG_IMAGE.src), alt: DEFAULT_OG_IMAGE.alt, width: DEFAULT_OG_IMAGE.width, height: DEFAULT_OG_IMAGE.height }],
+    images: [{ url: absoluteUrl("/og"), alt: DEFAULT_OG_IMAGE.alt, width: 1200, height: 630, type: "image/jpeg" }],
   },
   twitter: { card: "summary_large_image" },
 };

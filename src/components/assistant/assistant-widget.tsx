@@ -40,23 +40,11 @@ const write = (m: Msg[]) => {
   } catch {}
 };
 
-/** Asistan ikonu: UFUK amblemi (ev + U/F), beyaza boyanmış maske. */
+/** Asistan ikonu: UFUK amblemi, kendi renkleriyle (beyaz zemin üstünde). */
 function BrandIcon({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={cn("block bg-current", className)}
-      style={{
-        WebkitMaskImage: "url(/images/brand/ufuk-icon.png)",
-        maskImage: "url(/images/brand/ufuk-icon.png)",
-        WebkitMaskSize: "contain",
-        maskSize: "contain",
-        WebkitMaskRepeat: "no-repeat",
-        maskRepeat: "no-repeat",
-        WebkitMaskPosition: "center",
-        maskPosition: "center",
-      }}
-    />
+    // eslint-disable-next-line @next/next/no-img-element -- küçük, sabit marka ikonu
+    <img src="/images/brand/ufuk-icon.png" alt="" aria-hidden="true" width={48} height={48} className={cn("block object-contain", className)} />
   );
 }
 
@@ -212,8 +200,8 @@ export function AssistantWidget() {
               <div aria-hidden="true" className="animate-aurora-a absolute -left-16 -top-20 size-56 rounded-full bg-[#c40d0d]/45 blur-3xl" />
               <div aria-hidden="true" className="animate-aurora-b absolute -right-16 -top-10 size-48 rounded-full bg-[#7a0808]/50 blur-3xl" />
               <div className="relative flex items-center gap-3">
-                <span className="relative grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-[#e01b1b] to-[#9e0a0a] text-white shadow-lg">
-                  <BrandIcon className="size-6" />
+                <span className="relative grid size-11 place-items-center rounded-2xl bg-white text-white shadow-lg">
+                  <BrandIcon className="size-8" />
                   <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full border-2 border-[#141414] bg-[#4ade80]" />
                 </span>
                 <div className="flex-1">
@@ -421,9 +409,9 @@ export function AssistantWidget() {
           open ? "hidden sm:flex" : "flex",
         )}
       >
-        <span className="relative grid size-10 place-items-center rounded-full bg-white/15">
+        <span className={cn("relative grid size-10 place-items-center rounded-full", open ? "bg-white/15" : "bg-white")}>
           {!open && <span aria-hidden="true" className="absolute inset-0 animate-pulse-ring rounded-full bg-white/40" />}
-          {open ? <X aria-hidden="true" className="relative size-5" /> : <BrandIcon className="relative size-6" />}
+          {open ? <X aria-hidden="true" className="relative size-5" /> : <BrandIcon className="relative size-7" />}
         </span>
         <span className="font-display text-[0.9375rem] font-bold tracking-[-0.01em]">
           UFUK <span className="text-[#ffd2cd]">Asistan</span>
