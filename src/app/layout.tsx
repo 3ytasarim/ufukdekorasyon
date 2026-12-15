@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   description: "İstanbul Anadolu Yakası'nda alçıpan bölme duvar, asma tavan, TV ünitesi, gergi tavan, alçı-boya ve anahtar teslim tadilat. Ücretsiz keşif ve yazılı teklif.",
   applicationName: BRAND_LONG,
   robots: SITE_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+  verification: { google: "nRLbj0VaPdE3B_iY9ONr352fpZDaOMk5uiHOGH-4eE4" },
   openGraph: {
     type: "website",
     locale: LOCALE,
