@@ -3,7 +3,7 @@ import { services } from "@/content/services";
 import { districts } from "@/content/regions";
 import { media, mediaByKey } from "@/content/media";
 import { allNeighbourhoodParams } from "@/lib/regions/data";
-import { CONTENT_UPDATED_AT } from "@/lib/seo/metadata";
+import { CONTENT_UPDATED_AT, REGIONS_UPDATED_AT } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/site";
 import { slugify } from "@/lib/slug";
 import { listCategoriesWithCount, listSitemapPosts, listTags } from "@/server/blog";
@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const updated = new Date(CONTENT_UPDATED_AT);
   const page = (path: string, priority: number, images?: string[]): MetadataRoute.Sitemap[number] => ({
     url: absoluteUrl(path),
-    lastModified: updated,
+    lastModified: path.startsWith("/hizmet-bolgeleri/") ? new Date(REGIONS_UPDATED_AT) : updated,
     priority,
     ...(images?.length ? { images: images.map((i) => absoluteUrl(i)) } : {}),
   });
@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/hizmetler", 0.9),
     ...services.map((s) => page(`/hizmetler/${s.slug}`, 0.9, [mediaByKey(s.imageKey).src])),
     page("/hizmet-bolgeleri", 0.8),
-    ...districts.map((d) => page(`/hizmet-bolgeleri/${d.slug}`, 0.7)),
+    ...districts.map((d) => page(`/hizmet-bolgeleri/${d.slug}`, 0.9)),
     ...allNeighbourhoodParams().map(({ ilce, mahalle }) => page(`/hizmet-bolgeleri/${ilce}/${mahalle}`, 0.5)),
     page("/hakkimizda", 0.6),
     page("/iletisim", 0.6),

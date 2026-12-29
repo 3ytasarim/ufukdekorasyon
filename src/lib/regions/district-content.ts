@@ -1,5 +1,5 @@
 import { heightProfile, stockProfile, type BuildingStats, type Neighbourhood } from "./data";
-import { loc } from "./content";
+import { loc, pct } from "./content";
 
 /**
  * İlçe sayfası için veriye dayalı, ilçeye özgü içerik blokları.
@@ -26,8 +26,8 @@ const join = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1
 function angle(slug: string, s: BuildingStats): string {
   const sp = stockProfile(s);
   const hp = heightProfile(s);
-  const old = `%${s.agePct[0]}'i 1980 öncesine ait`;
-  const fresh = `%${s.agePct[2]}'i 2000 sonrasında yapılmış`;
+  const old = `${pct(s.agePct[0])} 1980 öncesine ait`;
+  const fresh = `${pct(s.agePct[2])} 2000 sonrasında yapılmış`;
   switch (slug) {
     case "alcipan-asma-tavan":
     case "asma-tavan-modelleri":
@@ -81,6 +81,31 @@ export function districtServiceBlocks(
   });
 }
 
+/** "X dekorasyon" aramasının karşılığı: mekâna göre hangi işler birlikte planlanır. */
+export function districtDecorBlocks(districtName: string, s: BuildingStats) {
+  const sp = stockProfile(s);
+  return [
+    {
+      title: `${districtName} ev dekorasyonu`,
+      text:
+        sp === "eski"
+          ? "Eski dairelerde önce yüzeyler düzeltilir: alçı sıva, saten alçı ve boya. Ardından salon ve yatak odasında asma tavan, çıta ya da kartonpiyerle mekân tamamlanır."
+          : "Salonda gizli ışıklı tavan, TV duvarı ve duvar çıtası tek tasarım olarak planlanır; renk ve ışık sıcaklığı mobilyaya göre keşifte seçilir.",
+      links: [["led-gizli-isik-tavan", "Gizli ışıklı tavan"], ["alcipan-tv-unitesi", "TV ünitesi"], ["duvar-citalama", "Duvar çıtalama"]],
+    },
+    {
+      title: `${districtName} ofis ve mağaza dekorasyonu`,
+      text: "Alçıpan bölme duvarla yerleşim kurulur, taşyünü ya da metal asma tavanla tesisat erişilebilir kalır. Çalışma saatleri iş yerinizin düzenine göre planlanır.",
+      links: [["alcipan-bolme-duvar", "Bölme duvar"], ["tasyunu-asma-tavan", "Taşyünü tavan"], ["metal-baffle-asma-tavan", "Metal baffle tavan"]],
+    },
+    {
+      title: `${districtName} komple tadilat ve dekorasyon`,
+      text: "Tavan, duvar, boya ve dekoratif işler tek ekip ve tek takvimle yürür. Hangi işin ne zaman yapılacağı yazılı teklifte yer alır.",
+      links: [["anahtar-teslim-tadilat", "Anahtar teslim tadilat"], ["alci-siva-ve-boya", "Alçı sıva ve boya"], ["pvc-mermer-duvar-paneli", "Mermer duvar paneli"]],
+    },
+  ] as { title: string; text: string; links: [string, string][] }[];
+}
+
 export function districtFaq(districtName: string, hoodCount: number, s: BuildingStats) {
   const sp = stockProfile(s);
   return [
@@ -102,6 +127,10 @@ export function districtFaq(districtName: string, hoodCount: number, s: Building
         sp === "eski"
           ? "Eski binalarda tavan ve duvarların terazisini, nem ve çatlak durumunu, tesisat güzergâhını keşifte kontrol ediyoruz. Gerekirse askı aralıklarını sıklaştırıp suya dayanıklı plaka öneriyoruz."
           : "Yeni dairelerde mevcut aydınlatma ve klima hatlarını, perde ve TV konumunu keşifte planlıyor; ışık bandı ve nişleri mobilya yerleşimine göre konumlandırıyoruz.",
+    },
+    {
+      q: `${loc(districtName)} dekorasyon işlerinde neler yapıyorsunuz?`,
+      a: "Asma tavan, gizli ışık, alçıpan TV ünitesi, bölme duvar, duvar çıtalama, kartonpiyer, duvar paneli, alçı-boya ve anahtar teslim tadilat yapıyoruz. Tavan ve duvar tasarımını mobilya yerleşiminize göre planlıyoruz.",
     },
     {
       q: "Çalışma sırasında ev kirleniyor mu?",

@@ -19,6 +19,15 @@ export function loc(name: string) {
   return `${name}'${d}${back ? "a" : "e"}`;
 }
 
+/** Yüzdeye doğru iyelik eki: 42 → "%42'si", 60 → "%60'ı", 9 → "%9'u" */
+export function pct(n: number) {
+  const ones = ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"];
+  const tens = ["ı", "u", "si", "u", "ı", "si", "ı", "i", "i", "ı"];
+  const r = Math.round(n);
+  const suffix = r === 100 ? "ü" : r % 10 ? ones[r % 10] : tens[Math.floor(r / 10) % 10];
+  return `%${r}'${suffix}`;
+}
+
 /** Mahalle adına "Mahallesi" ekler (zaten ekli adlar hariç). */
 export function mahalleLabel(name: string) {
   return /mahalle/i.test(name) ? name : `${name} Mahallesi`;
@@ -30,7 +39,7 @@ export const FLOOR_LABEL = ["1–4 katlı", "5–9 katlı", "10 kat ve üzeri"] 
 const fmt = (n: number) => n.toLocaleString("tr-TR");
 
 export function districtStatsText(name: string, s: BuildingStats & { count: number }) {
-  return `İBB'nin 2017 mahalle bazlı bina verisine göre ${loc(name)} ${s.count} mahallede toplam ${fmt(s.total)} bina bulunuyor. Binaların %${s.agePct[0]}'i 1980 öncesinde, %${s.agePct[1]}'i 1980–2000 arasında, %${s.agePct[2]}'i 2000 sonrasında yapılmış; %${s.floorPct[0]}'i 1–4 katlı, %${s.floorPct[1]}'i 5–9 katlı.`;
+  return `İBB'nin 2017 mahalle bazlı bina verisine göre ${loc(name)} ${s.count} mahallede toplam ${fmt(s.total)} bina bulunuyor. Binaların ${pct(s.agePct[0])} 1980 öncesinde, ${pct(s.agePct[1])} 1980–2000 arasında, ${pct(s.agePct[2])} 2000 sonrasında yapılmış; ${pct(s.floorPct[0])} 1–4 katlı, ${pct(s.floorPct[1])} 5–9 katlı.`;
 }
 
 export function neighbourhoodIntro(m: Neighbourhood, districtName: string) {

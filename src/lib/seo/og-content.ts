@@ -52,7 +52,7 @@ export async function ogContentFor(parts: string[]): Promise<OgContent> {
       const m = getNeighbourhood(d.slug, c);
       if (m) return { eyebrow: `${d.name} · İstanbul`, title: `${m.name} alçıpan, asma tavan ve tadilat`, subtitle: "Mahallenize ücretsiz keşif · Yazılı teklif", image: districtImage(d.slug) };
     }
-    if (d) return { eyebrow: `${d.name} · İstanbul Anadolu Yakası`, title: `${d.name} alçıpan ustası, asma tavan ve tadilat`, subtitle: "Tüm mahallelerde ücretsiz keşif", image: districtImage(d.slug) };
+    if (d) return { eyebrow: `${d.name} · İstanbul Anadolu Yakası`, title: `${d.name} dekorasyon, alçıpan ve tadilat`, subtitle: "Tüm mahallelerde ücretsiz keşif", image: districtImage(d.slug) };
   }
 
   if (a === "blog" && b && b !== "kategori" && b !== "etiket") {

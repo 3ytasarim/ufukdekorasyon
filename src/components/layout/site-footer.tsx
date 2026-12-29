@@ -78,7 +78,7 @@ export async function SiteFooter() {
           </div>
 
           <FooterCol title="Hizmetler" links={services.slice(0, 8).map((s) => ({ label: s.title, href: `/hizmetler/${s.slug}` }))} more={{ label: "Tüm hizmetler", href: "/hizmetler" }} />
-          <FooterCol title="Hizmet Bölgeleri" links={districts.map((d) => ({ label: `${d.name} Tadilat`, href: `/hizmet-bolgeleri/${d.slug}` }))} columns />
+          <FooterCol title="Hizmet Bölgeleri" links={districts.map((d) => ({ label: `${d.name} Dekorasyon`, href: `/hizmet-bolgeleri/${d.slug}` }))} columns />
           <FooterCol
             title="Kurumsal"
             links={[

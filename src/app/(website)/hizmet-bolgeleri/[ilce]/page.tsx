@@ -16,7 +16,7 @@ import { services } from "@/content/services";
 import { whatsappHref } from "@/lib/contact";
 import { DATA_SOURCE, districtStats, listNeighbourhoods } from "@/lib/regions/data";
 import { districtStatsText, loc } from "@/lib/regions/content";
-import { districtFaq, districtServiceBlocks } from "@/lib/regions/district-content";
+import { districtDecorBlocks, districtFaq, districtServiceBlocks } from "@/lib/regions/district-content";
 import { phoneLink } from "@/lib/contact";
 import { BookOpen } from "lucide-react";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -31,11 +31,11 @@ export async function generateMetadata({ params }: PageProps<"/hizmet-bolgeleri/
   if (!d) return {};
   const phone = phoneLink(await getSiteSettings());
   return buildMetadata({
-    title: [`${d.name} Alçıpan Ustası · Asma Tavan ve Tadilat`, `${d.name} Alçıpan ve Asma Tavan`, `${d.name} Alçıpan`],
-    description: `${d.name} alçıpan ustası: asma tavan, gizli ışıklı tavan, bölme duvar, TV ünitesi ve anahtar teslim tadilat. ${d.name} genelinde ücretsiz keşif ve yazılı teklif.${phone ? ` ☎ ${phone.label}` : ""}`,
+    title: [`${d.name} Dekorasyon ve Alçıpan Ustası`, `${d.name} Dekorasyon ve Alçıpan`],
+    description: `${d.name} dekorasyon ve alçıpan ustası: asma tavan, bölme duvar, TV ünitesi, boya ve anahtar teslim tadilat. Ücretsiz keşif, yazılı teklif.${phone ? ` ☎ ${phone.label}` : ""}`,
     path: `/hizmet-bolgeleri/${d.slug}`,
     image: media.anadoluCoast,
-    keywords: [`${d.name} alçıpan`, `${d.name} alçıpan ustası`, `${d.name} alçıpancı`, `${d.name} asma tavan`, `${d.name} asma tavan ustası`, `${d.name} bölme duvar`, `${d.name} tv ünitesi`, `${d.name} tadilat`, `${d.name} dekorasyon`],
+    keywords: [`${d.name} dekorasyon`, `${d.name} alçıpan`, `${d.name} alçıpan ustası`, `${d.name} alçıpancı`, `${d.name} asma tavan`, `${d.name} asma tavan ustası`, `${d.name} bölme duvar`, `${d.name} tv ünitesi`, `${d.name} tadilat`],
   });
 }
 
@@ -57,8 +57,8 @@ export default async function DistrictPage({ params }: PageProps<"/hizmet-bolgel
         data={{
           "@context": "https://schema.org",
           "@type": "Service",
-          name: `${d.name} Alçıpan ve Tadilat Hizmetleri`,
-          serviceType: "Alçıpan, asma tavan ve tadilat",
+          name: `${d.name} Dekorasyon, Alçıpan ve Tadilat Hizmetleri`,
+          serviceType: "Dekorasyon, alçıpan, asma tavan ve tadilat",
           provider: { "@id": `${SITE_URL}/#organization` },
           url: `${SITE_URL}${path}`,
           areaServed: {
@@ -79,8 +79,8 @@ export default async function DistrictPage({ params }: PageProps<"/hizmet-bolgel
       <PageHero
         crumbs={[{ name: "Hizmet Bölgeleri", path: "/hizmet-bolgeleri" }, { name: d.name, path }]}
         eyebrow={`İstanbul Anadolu Yakası · ${hoods.length} mahalle`}
-        title={`${d.name} alçıpan ustası,`}
-        accent="asma tavan ve tadilat."
+        title={`${d.name} dekorasyon,`}
+        accent="alçıpan ve tadilat."
         lead={`${loc(d.name)} ev ve iş yerleri için alçıpan asma tavan, gizli ışıklı tavan, bölme duvar, TV ünitesi ve anahtar teslim yenileme. ${hoods.length} mahallenin tamamında ücretsiz keşif ve yazılı teklif.`}
         image={districtPhotoAsset(d.slug, d.name)?.image ?? media.anadoluCoast}
         credit={districtPhotoAsset(d.slug, d.name)?.credit}
@@ -126,6 +126,26 @@ export default async function DistrictPage({ params }: PageProps<"/hizmet-bolgel
           </ul>
         </div>
       </section>
+
+      {st && (
+        <section className="container-page section-y pb-0" aria-label={`${d.name} dekorasyon hizmetleri`}>
+          <h2 className="text-h2 font-extrabold">{d.name} <span className="text-accent">dekorasyon hizmetleri</span></h2>
+          <p className="mt-4 max-w-3xl text-muted">{loc(d.name)} ev, ofis ve mağazalar için tavan, duvar ve ışığı birlikte planlayan dekorasyon uygulamaları.</p>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {districtDecorBlocks(d.name, st).map((b) => (
+              <article key={b.title} className="flex flex-col rounded-[var(--radius-panel)] border border-border bg-surface p-6 sm:p-8">
+                <h3 className="font-display text-xl font-bold">{b.title}</h3>
+                <p className="mt-3 leading-relaxed text-foreground/80">{b.text}</p>
+                <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                  {b.links.map(([slug, label]) => (
+                    <li key={slug}><Link href={`/hizmetler/${slug}`} className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-medium hover:border-primary hover:text-primary">{label}</Link></li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {blocks.length > 0 && (
         <section className="container-page section-y" aria-label={`${d.name} alçıpan uygulamaları`}>

@@ -12,7 +12,7 @@ import { extractFaq, extractToc } from "@/lib/blog/html";
 import { slugify } from "@/lib/slug";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
-import { getPublishedPost, listRelatedPosts } from "@/server/blog";
+import { getPublishedPost, listRelatedPosts, listTags } from "@/server/blog";
 
 export const revalidate = 300;
 
@@ -52,6 +52,8 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const toc = extractToc(post.bodyHtml);
   const faq = extractFaq(post.bodyHtml);
   const related = await listRelatedPosts(post.id, post.categoryId, 3);
+  // Tek yazılı etiket sayfaları noindex: bağlantı verilmez, düz etiket olarak görünür
+  const linkedTags = new Set((await listTags()).filter((t) => t.count >= 2).map((t) => t.slug));
   const relSvc = post.relatedServices.map((s) => services.find((x) => x.slug === s)).filter((x) => !!x);
   const path = `/blog/${post.slug}`;
   const updated = post.publishedAt && post.updatedAt.getTime() - post.publishedAt.getTime() > 86_400_000;
@@ -119,7 +121,11 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               <ul aria-label="Etiketler" className="mx-auto mt-14 flex max-w-[72ch] flex-wrap gap-2 border-t border-border pt-8">
                 {post.tags.map((t) => (
                   <li key={t}>
-                    <Link href={`/blog/etiket/${slugify(t)}`} rel="tag" className="inline-flex min-h-10 items-center gap-1 rounded-full border border-border bg-surface px-3.5 text-sm hover:border-primary hover:text-primary"><Hash aria-hidden="true" className="size-3.5 opacity-60" />{t}</Link>
+                    {linkedTags.has(slugify(t)) ? (
+                      <Link href={`/blog/etiket/${slugify(t)}`} rel="tag" className="inline-flex min-h-10 items-center gap-1 rounded-full border border-border bg-surface px-3.5 text-sm hover:border-primary hover:text-primary"><Hash aria-hidden="true" className="size-3.5 opacity-60" />{t}</Link>
+                    ) : (
+                      <span className="inline-flex min-h-10 items-center gap-1 rounded-full border border-border px-3.5 text-sm text-muted"><Hash aria-hidden="true" className="size-3.5 opacity-60" />{t}</span>
+                    )}
                   </li>
                 ))}
               </ul>

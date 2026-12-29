@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/hizmet-bolgeleri/
   const m = d && getNeighbourhood(ilce, mahalle);
   if (!d || !m) return {};
   return buildMetadata({
-    title: [`${m.name} ${d.name} Alçıpan, Asma Tavan ve Tadilat`, `${m.name} Alçıpan ve Tadilat`, `${m.name} Tadilat`],
+    title: [`${mahalleLabel(m.name)} Alçıpan ve Tadilat, ${d.name}`, `${mahalleLabel(m.name)} Alçıpan ve Tadilat`, `${m.name} Alçıpan ve Tadilat`],
     description: `${mahalleLabel(m.name)} (${d.name}) için alçıpan, asma tavan, TV ünitesi, alçı-boya ve tadilat. Mahallenin yapı stokuna göre öneriler, ücretsiz keşif.`,
     path: `/hizmet-bolgeleri/${d.slug}/${m.slug}`,
     image: media.anadoluCoast,
@@ -84,7 +84,7 @@ export default async function NeighbourhoodPage({ params }: PageProps<"/hizmet-b
         credit={districtPhotoAsset(d.slug, d.name)?.credit}
       >
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href={`/teklif-al?ilce=${d.slug}&mahalle=${encodeURIComponent(m.name)}`} ring arrow>Keşif iste</ButtonLink>
+          <ButtonLink href={`/teklif-al?ilce=${d.slug}&mahalle=${m.slug}`} ring arrow>Keşif iste</ButtonLink>
           {wa && <ButtonLink href={wa} variant="light" external><WhatsAppIcon aria-hidden="true" className="size-4" /> WhatsApp</ButtonLink>}
         </div>
       </PageHero>
@@ -136,7 +136,7 @@ export default async function NeighbourhoodPage({ params }: PageProps<"/hizmet-b
               <li key={o.slug}><Link href={`/hizmet-bolgeleri/${d.slug}/${o.slug}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-sm hover:border-primary hover:text-primary"><MapPin aria-hidden="true" className="size-3 text-primary" />{o.name}</Link></li>
             ))}
           </ul>
-          <Link href={`/hizmet-bolgeleri/${d.slug}`} className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary hover:underline">{d.name} bölge sayfası <ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+          <Link href={`/hizmet-bolgeleri/${d.slug}`} className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary hover:underline">{d.name} dekorasyon ve alçıpan <ArrowUpRight aria-hidden="true" className="size-4" /></Link>
         </div>
       </section>
       <CtaBand title={`${m.name} için`} accent="ücretsiz keşif." context={{ region: `${m.name}, ${d.name}` }} />

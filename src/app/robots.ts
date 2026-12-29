@@ -10,8 +10,14 @@ export default function robots(): MetadataRoute.Robots {
   if (!SITE_INDEXABLE) {
     return { rules: [{ userAgent: "*", disallow: "/" }] };
   }
+  // Parametreli form adresleri (/teklif-al?ilce=…) aynı sayfadır; taranmaları ilçe/hizmet sayfalarının sırasını geciktirir.
+  const disallow = ["/admin", "/api", "/teklif-al?"];
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }],
+    rules: [
+      { userAgent: "*", allow: "/", disallow },
+      // Paylaşım görselleri WhatsApp/Facebook gibi botlara açık kalır; arama botları bunları sayfa gibi taramasın.
+      { userAgent: ["Googlebot", "Bingbot"], allow: "/", disallow: [...disallow, "/og/"] },
+    ],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_URL,
   };

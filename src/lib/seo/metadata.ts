@@ -11,6 +11,8 @@ export const LOCALE = "tr_TR";
 
 /** Statik içerik son güncelleme tarihi (sitemap lastModified). */
 export const CONTENT_UPDATED_AT = "2026-12-14";
+/** İlçe ve mahalle sayfalarının son içerik güncellemesi. */
+export const REGIONS_UPDATED_AT = "2026-12-29";
 
 export interface SeoImage {
   src: string;

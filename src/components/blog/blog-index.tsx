@@ -52,7 +52,7 @@ export function BlogIndex({
         <div className="mt-20 border-t border-border pt-10">
           <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Etiketler</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
-            {tags.map((t) => (
+            {tags.filter((t) => t.count >= 2 || t.slug === activeTag).map((t) => (
               <li key={t.slug}>
                 <Link href={`/blog/etiket/${t.slug}`} className={chip(activeTag === t.slug)} aria-current={activeTag === t.slug ? "page" : undefined}>
                   <Hash aria-hidden="true" className="size-3.5 opacity-60" />{t.name}
